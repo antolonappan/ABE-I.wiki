@@ -32,3 +32,12 @@ These are the plots of gas particle positions, the upper one is a not guessed BH
 This code analyzes 1023 files and appends all found particle details with the previous data. This is not an automated code, so the user needs to specify the BH and its filename. Below is a corrected plot for above-guessed BH.
 ![](https://github.com/antolonappan/Automated-Black-Hole-finder-from-GADGET-2-/blob/master/3N_Cyz.png)
 
+
+***
+
+# Alternate Fast Algorithm
+
+***
+# Preliminary_catalouge_MPI.py
+This code saves processed data, with two catalogues
+1. BH catalogue: This data files contains information of BH unique ID, its position and the snapshot of 
