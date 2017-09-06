@@ -9,10 +9,10 @@ These 1024 files are the parallel dumps from different nodes, so it's not requir
 
 `$mpiexec -n 4 python Automated_MPI_1.py -v`
 
+`-v`: This flag is for verbose
+
 # Automated_MPI_3.py: Guessing Algorithm.
 `$mpiexec -n 4 python Automated_MPI_3.py -v -M 10e6 -g`
-
-`-v`: This flag is for verbose
 
 We don't really want to look every black hole because few of them are isolated or less massive, so I put a mass cut-off
 
@@ -23,5 +23,13 @@ For an example, there are 67 black holes in a single snapshot dump, so for each 
 
 `-g`: If this flag is present, the code will log info about incomplete BH surroundings and its filename.
 
+![](https://github.com/antolonappan/Automated-Black-Hole-finder-from-GADGET-2-/blob/master/3Cxy.png)
+![](https://github.com/antolonappan/Automated-Black-Hole-finder-from-GADGET-2-/blob/master/3Nyz.png)
 
+These are the plots of gas particle positions, left one is a not guessed BH, where as the right one is a guess.
+
+# Particlefinder.py
+
+This code analyzes 1023 files and appends all found particle details with the previous data. This is not an automated code, so the user needs to specify the BH and its filename. Below is a corrected plot for above-guessed BH.
+![](https://github.com/antolonappan/Automated-Black-Hole-finder-from-GADGET-2-/blob/master/3N_Cyz.png)
 
