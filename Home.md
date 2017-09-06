@@ -25,7 +25,7 @@ For an example, there are 67 black holes in a single snapshot dump, so for each 
 
 ![](https://github.com/antolonappan/Automated-Black-Hole-finder-from-GADGET-2-/blob/master/3Cxy.png)![](https://github.com/antolonappan/Automated-Black-Hole-finder-from-GADGET-2-/blob/master/3Nyz.png)
 
-These are the plots of gas particle positions, left one is a not guessed BH, where as the right one is a guess.
+These are the plots of gas particle positions, the upper one is a not guessed BH, where as the below is a guess.
 
 # Particlefinder.py
 
