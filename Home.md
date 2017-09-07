@@ -34,10 +34,3 @@ This code analyzes 1023 files and appends all found particle details with the pr
 
 
 ***
-
-# Alternate Fast Algorithm
-
-***
-# Preliminary_catalouge_MPI.py
-This code saves processed data, with two catalogues
-1. BH catalogue: This data files contains information of BH unique ID, its position and the snapshot of 
