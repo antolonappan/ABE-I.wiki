@@ -41,4 +41,4 @@ Guessing algorithm will be helpful to reduce my problem to half of its entire co
 This code saves all black hole and its surrounding gas particle information in a data file. Also, it saves a black hole catalog having its position and ID.
 
 # CatalougeAnalyser_MPI.py
-This code read a snapfile and search for particles associated with black holes in the catalog if it found particles, the data saved by [[CatalougeMaker_MPI.py|CatalougeMaker_MPI.py]]
+This code read a snapfile and search for particles associated with black holes in the catalog if it found particles, the data saved by [CatalougeMaker_MPI.py](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/wiki#catalougemaker_mpipy) will be updated.
