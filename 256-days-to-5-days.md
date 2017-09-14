@@ -1,4 +1,4 @@
-# Welcome to the Automated Black Hole Explorer from GADGET-2: wiki!
+# Welcome to the Automated Black Hole Explorer from GADGET-2: Reducing computation time!
 ### I developed this codes for finding all black holes in GADGET 2 simulation box, also to explore the gas particles and its properties around the 25Kpc radius of each BH. There are multiple versions of codes, which are explained below:
 
 # Automated.py: Serial computation
