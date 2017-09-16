@@ -11,12 +11,14 @@ These 1024 files are the parallel dumps from different cores, so it's not requir
 # Automated_MPI_3.py: Guessing Algorithm.
 `$mpiexec -n 4 python Automated_MPI_3.py -v -M 10e6 -g`
 
-Isolated or less massive BHs need not be considered so that a mass cut-off can be applied and reduce the no. of BH to be searched. 
+Isolated or less massive BHs need not be considered so that a mass cut-off can be applied and hence reduce the no. of BHs to be searched. 
 
-`-M`: If this flag is present code will only search for the black holes with the mass greater than 10e7 solar mass, which is the default cut-off value, the user can also specify cut-off value after this flag.
+`-M`: If this flag is present, the code searches only for the black holes with mass greater than 10e7 solar mass, which is the default cut-off value. 
+
+The user can also specify cut-off value after this flag.
 
 ## Guessing Algorithm.
-For an example, there are 67 black holes in a single snapshot dump, so for each black holes code need to search for gas particles in other 1023 dump files. Rather than going for this long loop, just read the data from the single dump file and guess which all black holes are incomplete.
+For an example, if there are 67 black holes in a single snapshot dump, for each black hole, the code needs to search for gas particles in the other 1023 dump files. Rather than going for this long loop, the incomplete BHs can be guessed while analysing dump file.
 
 `-g`: If this flag is present, the code will log info about incomplete BH surroundings and its filename.
 
