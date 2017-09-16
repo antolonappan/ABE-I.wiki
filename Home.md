@@ -1,5 +1,5 @@
 # Automated Black Hole Explorer from GADGET-2 
-These scripts use GADGET 2 simulation data to find BHs and all gas particles around the 25Kpc range. This is not the final stage of code development, as it was developing from the beginning to reduce the time of computation. I explained briefly about all stages of developments in the page [256 days to 5 days](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/wiki/256-days-to-5-days). And it's still developing.
+These scripts use GADGET 2 simulation data to find BHs and all gas particles around the 25Kpc range. This is not the final stage of code development, as it has been in the developing stage since the beginning, trying to reduce the time of computation. I explained briefly about all stages of developments in the page [256 days to 5 days](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/wiki/256-days-to-5-days). And it's still developing.
 ### Benchmark of execution is based on 8 Core Intel Xeon machine.
 ### Data Volume = 1TB
 ### No of Data files = 1024
@@ -8,15 +8,19 @@ These scripts use GADGET 2 simulation data to find BHs and all gas particles aro
 # CatalogueMaker_MPI.py
 This code produces 4 pickle files:
 
-1. **data.p** : Python dictionary, keys are BH ID and corresponding values are numpy array having the gas position, internal energy, smoothing length and density.
+1. **data.p** : Python dictionary, keys are BH IDs, and the corresponding values are numpy array having the gas position, internal energy, smoothing length and density.
 
-2. **mass.p** : Python dictionary, keys are BH ID and corresponding values are mass of that BH.
+2. **mass.p** : Python dictionary, keys are BH IDs and the corresponding values are their mass.
 
-3. **bh_cat.p** : Python array having BH ID and its position
+3. **bh_cat.p** : Python array having BH IDs and their position.
 
-4. **snap_cat.p** : Python dictionary, keys are filename and corresponding values are array of black holes IDs in that file
+4. **snap_cat.p** : Python dictionary, keys are the filenames and corresponding values are the array of BH IDs in that files.
 
-Estimated run time is 2 hrs 15 mins. No MPI load balancing is implemented in this code, so no. of cores must be multiple of 2. Use <-M> flag as an argument in terminal for mass cut-off.
+Estimated processing time is 2 hrs 15 mins. 
+
+No MPI load balancing is implemented in this code, so no. of cores must be multiple of 2.
+
+Use `-M` flag as an argument in the terminal for mass cut-off.
 
 # Combiner.py
 [CatalogueMaker_MPI.py]() dumps separate above specified files from every cores. Running this code combines all those separate files to single file and delete the dumps.
