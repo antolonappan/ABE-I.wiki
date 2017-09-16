@@ -2,7 +2,7 @@
 On an average, there are 76,000 BHs in a single snapshot(z=1) of Gadget simulation. A single snapshot has 1024 files sizing 1TB of data.This code will mine the data in a serial computation mode.
 
 # Automated_MPI_1/2.py: Parallel Computation
-These 1024 files are the parallel dumps from different cores, so it's not required that all the gas particles near to a BH can be found in a single dump of the snapshot. It implies that to find all the gas particles corresponding to a BH, the code needs to search inside 1024 files, amounting to a total iteration beyond 7 billion. So if this code is running in 1024 node cluster, it will take approximately 23Hrs to complete the computation.
+These 1024 files are the parallel dumps from different cores, so it's not required that all the gas particles near to a BH can be found in a single dump of the snapshot. It implies that to find all the gas particles corresponding to a BH, the code needs to search inside 1024 files, amounting to a total iteration beyond 7 billion. If the code is running in 1024 node cluster, it will take approximately 23hrs to complete the computation.
 
 `$mpiexec -n 4 python Automated_MPI_1.py -v`
 
@@ -11,7 +11,7 @@ These 1024 files are the parallel dumps from different cores, so it's not requir
 # Automated_MPI_3.py: Guessing Algorithm.
 `$mpiexec -n 4 python Automated_MPI_3.py -v -M 10e6 -g`
 
-We don't really want to look every black hole because few of them are isolated or less massive, so a mass cut-off will reduce no of black holes. 
+Isolated or less massive BHs need not be considered so that a mass cut-off can be applied and reduce the no. of BH to be searched. 
 
 `-M`: If this flag is present code will only search for the black holes with the mass greater than 10e7 solar mass, which is the default cut-off value, the user can also specify cut-off value after this flag.
 
