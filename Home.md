@@ -12,6 +12,17 @@ This code produces 4 pickle files:
 
 2. **mass.p** : Python dictionary, keys are BH ID and corresponding values are mass of that BH.
 
-3.**bh_cat.p** : Python array having BH ID and its position
+3. **bh_cat.p** : Python array having BH ID and its position
 
-4.**snap_cat.p** : Python 
+4. **snap_cat.p** : Python dictionary, keys are filename and corresponding values are array of black holes IDs in that file
+
+Estimated run time is 2 hrs 15 mins. No MPI load balancing is implemented in this code, so no. of cores must be multiple of 2. Use <-M> flag as an argument in terminal for mass cut-off.
+
+# Combiner.py
+[CatalogueMaker.py] dumps separate above specified files from every cores. Running this code combines all those separate files to single file and delete the dumps.
+
+# CatalogueAnalyser_MPI.py
+
+The simple algorithm is that, read a single file and iterate bh_cat and find which black hole has gas particles in this file, then update data of that black hole in data.p then continue for the next file. For this script MPI load balancing is implemented, so it can run for any no. of cores. See MPI implementation [here]
+
+
