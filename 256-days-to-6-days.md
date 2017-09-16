@@ -2,7 +2,7 @@
 On an average, there are 76,000 BHs in a single snapshot(z=1) of Gadget simulation. A single snapshot has 1024 files sizing 1TB of data.This code will mine the data in a serial computation mode.
 
 # Automated_MPI_1/2.py: Parallel Computation
-These 1024 files are the parallel dumps from different cores, so it's not required that all the gas particles near to a BH can be found in a single dump of the snapshot. It means, for getting all gas particles corresponding to a BH, we need to run a for loop through 1024 files. so total iteration will go beyond 7 billion. So if this code is running in 1024 node cluster, it will take approximately 23Hrs to complete the computation.
+These 1024 files are the parallel dumps from different cores, so it's not required that all the gas particles near to a BH can be found in a single dump of the snapshot. It means, to find all the gas particles corresponding to a BH, code needs to search 1024 files. so total iteration will go beyond 7 billion. So if this code is running in 1024 node cluster, it will take approximately 23Hrs to complete the computation.
 
 `$mpiexec -n 4 python Automated_MPI_1.py -v`
 
