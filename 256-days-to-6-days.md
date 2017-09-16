@@ -35,7 +35,7 @@ This code analyzes 1023 files and appends all found particle details with the pr
 
 ***
 # Alternate Fast Algorithm
-Guessing algorithm will be helpful to reduce my problem to half of its entire computation time. But still, it's huge. The main computation time is consumed by analyzing 1024 files 70000+ times, so it can be solved if its split into two different codes. First make catalogues having black holes and it's position and an another one with snap file name and black holes in those files. Then rather than iterating 1024 files over every black hole, iterate black holes on every files.
+Guessing algorithm will be helpful to reduce my problem to half of its entire computation time. But still, it's huge. The main computation time is consumed by analyzing 1024 files 70000+ times, so it can be solved if its split into two different codes. First make catalogues having black holes and it's position and an another one with snap file name and black holes in those files. Then rather than iterating 1024 files over every black hole, iterate black holes on every files. There by reducing 7 billion I/O reads to 1024 I/O reads
 
 # CatalougeMaker_MPI.py
 This code saves all black hole and its surrounding gas particle information in a data file. Also, it saves a black hole catalog having its position and ID.
