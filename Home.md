@@ -1,5 +1,5 @@
 # Automated Black Hole Explorer from GADGET-2 
-These scripts use GADGET 2 simulation data to find BHs and all gas particles around the 25Kpc range. This is not the final stage of code development, as it has been in the developing stage since the beginning, trying to reduce the time of computation. I explained briefly about all stages of developments in the page [256 days to 6 days](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/wiki/256-days-to-5-days). And it's still developing.
+These scripts use GADGET 2 simulation data to find BHs and all the gas particles around its 25Kpc range. This is not the final stage of code development, as it has been in the developing stage since the beginning, trying to reduce the time of computation. I have explained briefly about all stages of development in the page [256 days to 6 days](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/wiki/256-days-to-6-days). And it's still developing.
 ### Benchmark of execution is based on 8 Core Intel Xeon machine.
 ### Data Volume = 1TB
 ### No of Data files = 1024
@@ -23,10 +23,10 @@ No MPI load balancing is implemented in this code, so no. of cores must be multi
 Use `-M` flag as an argument in the terminal for mass cut-off.
 
 # Combiner.py
-[CatalogueMaker_MPI.py]() dumps the above-specified files from each core, separately. Running this code would combine these files to four single pickle files, as mentioned above. The dumps will be deleted after combining 
+[CatalogueMaker_MPI.py]() dumps the above-specified files from each core, separately. Running this code would combine these files to four single pickle files, as mentioned above. The dumps will be deleted after combining. 
 
 # CatalogueAnalyser_MPI.py
 
-The simple algorithm is to read a single file and iterate bh_cat and find which black hole has gas particles in this file, then update data of that black hole in data.p and then continue for the next file. For this script, MPI load balancing is implemented, so it can run for any no. of cores. See MPI implementation [here](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/blob/master/CatalogueAnalyser_MPI.py). Updated data will be saved after the execution. Estimated processing time for 5000BHs is 10hrs whereas, for 76000BHs, it may take up to 6 days.
+The simple algorithm is to read a single file and iterate bh_cat and find which black hole has gas particles in this file, then update data of that black hole in data.p and then continue for the next file. For this script, MPI load balancing is implemented, so it can run for any no. of cores. See MPI implementation [here](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/blob/master/CatalogueAnalyser_MPI.py). Updated data will be saved after the execution. Estimated processing time for 5000BHs is 10hrs whereas, for 76000BHs it takes up to 6 days.
 
 
