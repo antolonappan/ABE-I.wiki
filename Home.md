@@ -19,7 +19,7 @@ This code produces 4 pickle files:
 Estimated run time is 2 hrs 15 mins. No MPI load balancing is implemented in this code, so no. of cores must be multiple of 2. Use <-M> flag as an argument in terminal for mass cut-off.
 
 # Combiner.py
-[CatalogueMaker.py]() dumps separate above specified files from every cores. Running this code combines all those separate files to single file and delete the dumps.
+[CatalogueMaker_MPI.py]() dumps separate above specified files from every cores. Running this code combines all those separate files to single file and delete the dumps.
 
 # CatalogueAnalyser_MPI.py
 
