@@ -1,11 +1,8 @@
-# Welcome to the Automated Black Hole Explorer from GADGET-2: Reducing computation time!
-### I developed these codes for finding all black holes in GADGET 2 simulation box, also to explore the gas particles and its properties around the 25Kpc radius of each BH. There are multiple versions of codes, which are explained below:
-
 # Automated.py: Serial computation
-On an average, there are 70,000 BHs in a single snapshot(z=1) of Gadget simulation. A single snapshot has 1024 files sizing 1TB of data.This code will explore the data in a serial computation mode.
+On an average, there are 76,000 BHs in a single snapshot(z=1) of Gadget simulation. A single snapshot has 1024 files sizing 1TB of data.This code will mine the data in a serial computation mode.
 
 # Automated_MPI_1/2.py: Parallel Computation
-These 1024 files are the parallel dumps from different nodes, so it's not required all gas particles near to a BH can be found in a single dump of the snapshot. It means, for getting complete gas particles, we need to run a for loop through 1024 files. so total iteration will go beyond 7 billion. So if this code is running in 1024 node cluster, it will take approximately 23Hrs to complete the computation.
+These 1024 files are the parallel dumps from different cores, so it's not required that all the gas particles near to a BH can be found in a single dump of the snapshot. It means, for getting all gas particles corresponding to a BH, we need to run a for loop through 1024 files. so total iteration will go beyond 7 billion. So if this code is running in 1024 node cluster, it will take approximately 23Hrs to complete the computation.
 
 `$mpiexec -n 4 python Automated_MPI_1.py -v`
 
