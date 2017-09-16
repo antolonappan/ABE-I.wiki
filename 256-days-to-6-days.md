@@ -18,13 +18,13 @@ Isolated or less massive BHs need not be considered so that a mass cut-off can b
 The user can also specify cut-off value after this flag.
 
 ## Guessing Algorithm.
-For an example, if there are 67 black holes in a single snapshot dump, for each black hole, the code needs to search for gas particles in the other 1023 dump files. Rather than going for this long loop, the incomplete BHs can be guessed while analysing dump file.
+For an example, if there are 67 black holes in a single snapshot dump, for each black hole, the code needs to search for gas particles in the other 1023 dump files. Rather than going for this long loop, the incomplete BHs can be guessed while analyzing dump file.
 
-`-g`: If this flag is present, the code will log info about incomplete BH surroundings and its filename.
+`-g`: If this flag is present, the code will log information about incomplete BH surroundings and its filename.
 
 ![](https://github.com/antolonappan/Automated-Black-Hole-finder-from-GADGET-2-/blob/master/3Cxy.png)![](https://github.com/antolonappan/Automated-Black-Hole-finder-from-GADGET-2-/blob/master/3Nyz.png)
 
-These are the plots of gas particle positions, the upper one is a not guessed BH, where as the below is a guess.
+These are the plots of gas-particle positions: the one above is not a guessed BH, whereas the below is a guess.
 
 # Particlefinder.py
 
