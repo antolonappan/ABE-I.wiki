@@ -37,7 +37,10 @@ This code analyzes 1023 files and appends all the found particle details with th
 Guessing algorithm will be helpful to reduce the computation time to its half. But still, it's huge. The computation time is mainly consumed for analyzing 1024 files 70000+ times, so it can be reduced if the process is split into two different codes. First, make catalogues having black holes and its position and another one with the snap file name and black holes in those files. Now instead of iterating 1024 files over every black hole, iterate black holes on every file, thereby reducing 7 billion I/O reads to 1024 I/O reads.
 
 # CatalougeMaker_MPI.py
-This code saves all black hole and its surrounding gas particle information in a data file. Also, it saves a black hole catalog having its position and ID.
+This code saves all black hole and its surrounding gas particle information in a data file. Also, it saves a black hole catalogue having its position and ID.
 
 # CatalougeAnalyser_MPI.py
-This code read a snapfile and search for particles associated with black holes in the catalog if it found particles, the data saved by [CatalougeMaker_MPI.py](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/wiki#catalougemaker_mpipy) will be updated.
+This code reads a snapfile and searches for particles associated with black holes given in the catalogue. If it finds particles, the data saved by [CatalougeMaker_MPI.py](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/wiki#catalougemaker_mpipy) will be updated.
+
+# A Possible future idea.
+It's possible but difficult, to change the architecture of code. If GPU is playing the game, then it's checkmate to CPU. The problem is in defining rules of the game!.
