@@ -24,17 +24,17 @@ For an example, if there are 67 black holes in a single snapshot dump, for each 
 
 ![](https://github.com/antolonappan/Automated-Black-Hole-finder-from-GADGET-2-/blob/master/3Cxy.png)![](https://github.com/antolonappan/Automated-Black-Hole-finder-from-GADGET-2-/blob/master/3Nyz.png)
 
-These are the plots of gas-particle positions: the one above is not a guessed BH, whereas the below is a guess.
+These are the plots of gas-particle positions: the one above is not a guessed BH, whereas the one below given is a guess.
 
 # Particlefinder.py
 
-This code analyzes 1023 files and appends all found particle details with the previous data. This is not an automated code, so the user needs to specify the BH and its filename. Below is a corrected plot for above-guessed BH.
+This code analyzes 1023 files and appends all the found particle details with the previous data. This is not an automated code, so the user needs to specify the BH and its filename. Below is a corrected plot for above-guessed BH.
 ![](https://github.com/antolonappan/Automated-Black-Hole-finder-from-GADGET-2-/blob/master/3N_Cyz.png)
 
 
 ***
 # Alternate Fast Algorithm
-Guessing algorithm will be helpful to reduce my problem to half of its entire computation time. But still, it's huge. The main computation time is consumed by analyzing 1024 files 70000+ times, so it can be solved if its split into two different codes. First make catalogues having black holes and it's position and an another one with snap file name and black holes in those files. Then rather than iterating 1024 files over every black hole, iterate black holes on every files. There by reducing 7 billion I/O reads to 1024 I/O reads
+Guessing algorithm will be helpful to reduce the computation time to its half. But still, it's huge. The main computation time is consumed by analyzing 1024 files 70000+ times, so it can be solved if its split into two different codes. First, make catalogues having black holes and it's position and an another one with snap file name and black holes in those files. Then rather than iterating 1024 files over every black hole, iterate black holes on every files. There by reducing 7 billion I/O reads to 1024 I/O reads
 
 # CatalougeMaker_MPI.py
 This code saves all black hole and its surrounding gas particle information in a data file. Also, it saves a black hole catalog having its position and ID.
