@@ -41,6 +41,3 @@ This code saves all black hole and its surrounding gas particle information in a
 
 # CatalougeAnalyser_MPI.py
 This code read a snapfile and search for particles associated with black holes in the catalog if it found particles, the data saved by [CatalougeMaker_MPI.py](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/wiki#catalougemaker_mpipy) will be updated.
-
-# A possible future idea.
-It's possible but difficult, to change the architecture of script. If GPU can play the game, then it's checkmate to CPU. The only problem is in defining rules of the game!.   
