@@ -29,4 +29,24 @@ Use `-M` flag as an argument in the terminal for mass cut-off.
 
 The algorithm is to read a single file and iterate bh_cat and find which black hole has gas particles in this file, then update data of that black hole in data.p and then continue for the next file. For this script, MPI load balancing is implemented, so it can run for any no. of cores. See MPI implementation [here](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/blob/master/CatalogueAnalyser_MPI.py). Updated data will be saved after the execution. Estimated processing time for 5000BHs is 10hrs whereas, for 76000BHs it takes up to 6 days.
 
+# Mapper.py
 
+This is a module written using B spline kernel, to create maps of BHs in the data.p. See two BH maps:
+![](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/blob/master/9223372040204145443.png)
+![](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/blob/master/9223372042024346737.png)
+
+Usage:
+
+`from mapper import map`
+
+`mapdata = data[i]`
+
+`mapdata = numyp.delete(mapdata, [4], axis=1)`
+
+The arrays 2,3,4 are the 3D position of BH, so to make 2D maps one should remove an axis where line of sight is considered.
+
+`M = map(mapdata)`
+
+`M.mapper(i)`
+
+Here `i` is the BH ID.
