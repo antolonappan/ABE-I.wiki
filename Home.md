@@ -32,6 +32,7 @@ The algorithm is to read a single file and iterate bh_cat and find which black h
 # Mapper.py
 
 This is a module written using B spline kernel, to create maps of BHs in the data.p. See two BH maps:
+
 ![](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/blob/master/9223372040204145443.png)
 ![](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/blob/master/9223372042024346737.png)
 
