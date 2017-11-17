@@ -31,7 +31,7 @@ Child nodes receive data from the root and begin searching for particles.
 
 If it finds particles, it won't update the data, rather than it updates a dictionary with information of BHs and selected particle array index.
 
-![](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/blob/master/11.png)
+![](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/blob/master/12.png)
 
 After completing the searching, it will send the dictionary to root and wait for the next iteration to begin at root.
 
