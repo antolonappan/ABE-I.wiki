@@ -1,9 +1,9 @@
-# Automated Black Hole Explorer from GADGET-2 
-These scripts use GADGET 2 simulation data to find BHs and all the gas particles around its 25Kpc range. This is not the final stage of code development, as it has been in the developing stage since the beginning, trying to reduce the time of computation. I have explained briefly about all stages of development in the page [256 days to 6 days](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/wiki/256-days-to-6-days). And it's still developing.
-### Benchmark of execution is based on 8 Core Intel Xeon machine.
-### Data Volume = 1TB
-### No of Data files = 1024
-### Approx. No of BHs(without mass cut-off) ~ 76000
+# **ABE-I**: _Automated Blackhole Explorer_ 
+GADGET is a cosmological N-body simulation code used for various Cosmological and Astrophysical simulations. These scripts use Massive Black-Hole II simulation data based on GADGET 3  to find BHs and all the gas particles around its 25Kpc range. This is not the final stage of code development, as it has been in the developing stage since the beginning, trying to reduce the time of computation. I have explained briefly about all stages of development in the page [256 days to 6 days](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/wiki/256-days-to-6-days). And it's still developing.
+* Benchmark of execution is based on 8 Core Intel Xeon machine.
+* Data Volume = 1TB
+* No of Data files = 1024
+* Approx. No of BHs(without mass cut-off) ~ 76000
 
 # CatalogueMaker_MPI.py
 This code creates four pickle files:
