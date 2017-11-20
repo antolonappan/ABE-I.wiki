@@ -5,7 +5,9 @@ GADGET is a cosmological N-body simulation code used for various Cosmological an
 * No of Data files = 1024
 
 # CatalogueMaker_MPI.py
-This code creates four pickle files:
+This code creates following pickle files:
+
+*Version 1*
 
 1. **data.p** : Python dictionary, keys are BH IDs, and the corresponding values are NumPy array having the gas position, internal energy, smoothing length and density.
 
@@ -15,7 +17,9 @@ This code creates four pickle files:
 
 4. **snap_cat.p** : Python dictionary, keys are the filenames and corresponding values are the array of BH IDs in that files.
 
-5. **acc.p** : Python dictionary, keys are BH IDs and the corresponding values are their accretion rate.
+*Version 2*
+
+ 5. **acc.p** : Python dictionary, keys are BH IDs and the corresponding values are their accretion rate.
 
 Estimated processing time is 2 hrs 15 mins. 
 
@@ -27,7 +31,7 @@ Use `-M` flag as an argument in the terminal for mass cut-off.
 [CatalogueMaker_MPI.py]() dumps the above-specified files from each core, separately. Running this code would combine these files into four single pickle files, as mentioned above. The dumps will be deleted after combining. 
 
 # CatalogueAnalyser_MPI.py
-*Version 1*
+
 The algorithm is to read a single file and iterate bh_cat and find which black hole has gas particles in this file, then update data of that black hole in data.p and then continue to the next file. In this script, MPI load balancing is implemented, so it can run for any no. of cores. See MPI implementation [here](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/blob/master/CatalogueAnalyser_MPI.py). Updated data will be saved after the execution. Estimated processing time for 5000BHs is 10hrs whereas, for 76000BHs it takes up to 6 days. See [Logs](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/wiki/Logs) for detailed run logs.
 
 *Version 2*
