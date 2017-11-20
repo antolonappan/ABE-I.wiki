@@ -3,7 +3,6 @@ GADGET is a cosmological N-body simulation code used for various Cosmological an
 * Benchmark of execution is based on 8 Core Intel Xeon machine.
 * Data Volume = 1TB
 * No of Data files = 1024
-* Approx. No of BHs(without mass cut-off) ~ 76000
 
 # CatalogueMaker_MPI.py
 This code creates four pickle files:
