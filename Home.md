@@ -49,7 +49,7 @@ Usage:
 
 `mapdata = data[i]`
 
-`mapdata = numyp.delete(mapdata, [4], axis=1)`
+`mapdata = numpy.delete(mapdata, [4], axis=1)`
 
 The arrays 2,3,4 are the 3D position of BH, so to make 2D maps one should remove an axis where the line of sight is considered.
 
