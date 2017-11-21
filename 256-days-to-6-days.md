@@ -42,5 +42,11 @@ This code saves all black hole and its surrounding gas particle information in a
 # CatalougeAnalyser_MPI.py
 This code reads a snapfile and searches for particles associated with black holes given in the catalogue. If it finds particles, the data saved by [CatalougeMaker_MPI.py](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/wiki#catalougemaker_mpipy) will be updated.
 
+# MvsL.py
+This code is used for finding the average Luminosity of gas particles around BH(feedback). It saves MvsL.dat in which the first row is Mass of BH and second row is the corresponding average luminosity
+
+# Bin.py
+Using MvsL.dat, bin.py can sort mass and luminosity in user-defined bins. The average on each bin can reveal the correlations. The output is a scatter plot of Mass vs. Luminosity, along with the Pearson product-moment correlation coefficient. 
+
 # A Possible future idea
 It's difficult but possible, to change the architecture of the code. If GPU is playing the game, then it's checkmate to CPU. The problem is in defining the rules of the game!.
