@@ -58,9 +58,3 @@ The arrays 2,3,4 are the 3D position of BH, so to make 2D maps one should remove
 `M.mapper(i)`
 
 Here `i` is the BH ID.
-
-# MvsL.py
-This code is used for finding the average Luminosity of gas particles around BH(feedback). It saves MvsL.dat in which the first row is Mass of BH and second row is the corresponding average luminosity
-
-# Bin.py
-Using MvsL.dat, bin.py can sort mass and luminosity in user-defined bins. The average on each bin can reveal the correlations. The output is a scatter plot of Mass vs. Luminosity, along with the Pearson product-moment correlation coefficient. 
