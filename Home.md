@@ -35,8 +35,8 @@ The algorithm is to read a single file and iterate bh_cat and find which black h
 # DataAnalysis.py
 This Code uses DataUpd.p, mass.p and acc.p, then sorts the BHs into user-defined bins. After sorting it finds the average luminosity of each BH, the same time it stacks the maps in the bins. It saves two data file:
 
-1.stack.P: Python dictionary, keys are bin nos and corresponding values are stacked map array
+1.**stack.p**: Python dictionary, keys are bin nos and corresponding values are stacked map array
 
-2.tab.p: Python dictionary, keys are bin nos and corresponding values are arrays. Each array has average luminosity, average mass, and average accretion of that bin
+2.**tab.p**: Python dictionary, keys are bin nos and corresponding values are arrays. Each array has average luminosity, average mass, and average accretion of that bin
 
 Using the codes in /plots and this data, one can plot data fits
