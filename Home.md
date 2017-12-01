@@ -33,7 +33,7 @@ Use `-M` flag as an argument in the terminal for mass cut-off.
 The algorithm is to read a single file and iterate bh_cat and find which black hole has gas particles in this file, then update data of that black hole in data.p and then continue to the next file. In this script, MPI load balancing is implemented, so it can run for any no. of cores. See MPI implementation [here](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/blob/master/CatalogueAnalyser_MPI.py). Updated data will be saved after the execution. Estimated processing time for 5000BHs is 10hrs whereas, for 76000BHs it takes up to 6 days. See [Logs](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/wiki/Logs) for detailed run logs.
 
 # DataAnalysis.py
-This Code uses DataUpd.p, mass.p and acc.p, then sorts the BHs into user-defined bins. After sorting it finds the average luminosity of each BH, the same time it stacks the maps in the bins. It saves two data file:
+This Code uses DataUpd.p, mass.p and acc.p, then sorts the BHs into user-defined bins. After sorting it finds the average luminosity of each BH, the same time it stacks the maps in the bins. use *mapper_v2.py* for determining luminosity maps. It saves two data file:
 
 1.**stack.p**: Python dictionary, keys are bin nos and corresponding values are stacked map array
 
