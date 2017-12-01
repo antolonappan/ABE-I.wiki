@@ -40,3 +40,4 @@ This Code uses DataUpd.p, mass.p and acc.p, then sorts the BHs into user-defined
 2.**tab.p**: Python dictionary, keys are bin nos and corresponding values are arrays. Each array has average luminosity, average mass, and average accretion of that bin
 
 Using the codes in /plots and this data, one can plot data fits
+![](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/blob/master/wiki_images/da.png)
