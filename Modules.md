@@ -19,3 +19,6 @@ The arrays 2,3,4 are the 3D position of BH, so to make 2D maps one should remove
 `M.mapper(i)`
 
 Here `i` is the BH ID.
+
+# gad_reader.py
+This module reads the data structure from Simulation output(snapshots)
