@@ -1,4 +1,4 @@
-<img src="https://github.com/antolonappan/ABE-I/blob/master/wiki_images/home.png" width="1000" height="300">
+<img src="https://github.com/antolonappan/ABE-I/blob/master/wiki_images/home.png" width="1000" height="250">
 
 ***
 
