@@ -1,3 +1,7 @@
+* Benchmark of execution is based on 8 Core Intel Xeon machine.
+* Data Volume = 1TB
+* No of Data files = 1024
+
 # CatalogueMaker_MPI.py
 This code creates following pickle files:
 
