@@ -1,7 +1,7 @@
-* Benchmark of execution is based on 8 Core Intel Xeon machine.
-* Data Volume = 1TB
-* No of Data files = 1024
+# Snapshot
+The snapshot is the files saved during the execution of Gadget simulation. Snapshot is the picture of the simulated universe at a particular cosmic time. A single snapshot data comprises of 1024 files each sizing 1 GB. MB II simulation contains particles like Dark Matter, Black Holes(hereafter BH), gas particles, stars and so on. In one file of this snapshot, there will be on an average 70 BHs. But if you want to find gas particles around one of this BH within a certain range say 25Kpc, you need to look it in every other 1023 files. In the sense, snapshot individual files are not complete for a particular space of simulation. As a whole, it is.
 
+ 
 # CatalogueMaker_MPI.py
 This code creates following pickle files:
 
