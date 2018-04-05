@@ -44,6 +44,8 @@ To Run this code use `mpiexec -n 8 python CatalogAnalyser_MPI.py`
 DataEditor finds the temperature of the gas particles using internal energy and Electron abundance.Then it removes the internal energy and Electron abundance arrays from *dataUpd.p* and adds Temperature array and save it as *dataEdit.p*. 
 
 ## 3. DataAnalyser_MPI.py
+See the detailed Flowchart [here](https://github.com/antolonappan/ABE-I/blob/master/Flowchart/DataAnalyser.pdf).
+
 This Code uses dataEdt.p, mass.p, and acc.p, then sorts the BHs into user-defined bins. After sorting it finds the average luminosity of each BH, the same time it stacks the maps in the bins. use *mapper_v2.py* for determining luminosity maps. It saves two data file:
 
 1.**stack.p**: Python dictionary, keys are bin nos and corresponding values are stacked map array
