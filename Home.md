@@ -64,3 +64,4 @@ This Code uses dataEdt.p, mass.p, and acc.p, then sorts the BHs into user-define
 1.**stack.p**: Python dictionary, keys are bin nos and corresponding values are stacked map array
 
 2.**tab.p**: Python dictionary, keys are bin nos and corresponding values are arrays. Each array has average luminosity, average mass, and average accretion of that bin
+***
