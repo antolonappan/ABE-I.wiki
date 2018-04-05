@@ -1,19 +1,19 @@
-<!-- .slide: style="text-align: left;"> --> 
 <img src="https://github.com/antolonappan/ABE-I/blob/master/wiki_images/bh.png" width="1000" height="250">
 
 ***
-### What is ABE-I? & How ABE-I works?
-
-
+# What is ABE-I? & How ABE-I works?
 ABE-I uses Massive Black-Hole II simulation snapshots based on GADGET 3  to explore SBHs and its environment. Single redshift snapshot of this simulation is 1TB of size. For handling this big data and huge data when analyzing different redshift snapshot, ABE-I is written by implementing Message Passing Interface(MPI).The page [Main](https://github.com/antolonappan/ABE-I/wiki/Main) introduces briefly three main python scripts. Since it is required to deal with big data, ABE-I does it in different steps. First, it scans the entire data and saves what it needs, also catalog pieces of information about saved data. Next is a very aggressive computation. Using the saved information ABE-I analyses the entire data deeply, but this time it looks only where it wants to look. Algorithms of these scripts can be found in the ASCII format at the beginning of codes.[Modules](https://github.com/antolonappan/ABE-I/wiki/Modules) are the scripts for reading data and mapping BHs using B Spline Kernel.
 
+***
+# Publication
+* will be added ... *
 
 ***
-### Publication
-* will be added ...*
 # Snapshot
+
 The snapshot is the files saved during the execution of Gadget simulation. Snapshot is the picture of the simulated universe at a particular cosmic time. A single snapshot data comprises of 1024 files each sizing 1 GB. MB II simulation contains particles like Dark Matter, Black Holes(hereafter BH), gas particles, stars and so on. In one file of this snapshot, there will be on an average 70 BHs. But if you want to find gas particles around one of this BH within a certain range say 25Kpc, you need to look it into every other 1023 files. In the sense that, snapshot individual files are not complete for a particular space of simulation. As a whole, it is.
 
+***
 # ABE- I
 ABE was written for studying the co-evolution of the supermassive black holes with its host galaxies particularly looking at the effect of feedback from AGN. The python scripts implemented with Message Passing Interface helps to handle the big data of MB II simulation snapshots. The three main scripts are:
 - **CatalogMaker_MPI.py**
