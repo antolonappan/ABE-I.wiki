@@ -1,7 +1,7 @@
 <img src="https://github.com/antolonappan/ABE-I/blob/master/wiki_images/bh.png" width="1000" height="250">
 
 ***
-# What is ABE-I? & How ABE-I works?
+# Intoduction
 
 ABE was written for studying the co-evolution of the supermassive black holes with its host galaxies particularly looking at the effect of feedback from AGN. It uses Massive Black-Hole II simulation snapshots based on GADGET 3  to explore SBHs and its environment. Single redshift snapshot of this simulation is 1TB of size. The python scripts implemented with Message Passing Interface helps to handle the big data of MB II simulation snapshots.
 
