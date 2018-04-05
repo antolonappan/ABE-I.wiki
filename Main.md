@@ -12,7 +12,7 @@ Other two python scripts which are used for formatting the outputs of main scrip
 - **Combiner.py**
 - **DataEditor.py**
 
-## CatalogMaker_MPI.py
+## 1. CatalogMaker_MPI.py
 See the detailed Flowchart [here](https://github.com/antolonappan/ABE-I/blob/master/Flowchart/CatalogMaker.pdf).
 
 CatalogMaker reads the snapshot files iteratively and saves BHs and surrounded gas particles and its properties. It can also exclude BHs which has a lower mass specified by the user. It saves data in python pickle binary format. The outputs of CatalogMaker are explained below.
@@ -29,21 +29,23 @@ CatalogMaker reads the snapshot files iteratively and saves BHs and surrounded g
 
 To Run this code use `mpiexec -n 8 python CatalogMaker_MPI.py`
 
+### Combiner.py
+The output of the CatalogMaker is dumped from every processor. If you use 8 processor for executing CatalogMaker then there will be 8 files for each of the above-listed files. So for combining it into a single file, you need to run `python Combiner.py`
 
-## CatalogueAnalyser_MPI.py
+
+## 2. CatalogueAnalyser_MPI.py
 See the detailed Flowchart [here](https://github.com/antolonappan/ABE-I/blob/master/Flowchart/CatalogAnalyser.pdf).
 
 CatalogAnalyser also reads snapshot files iteratively and for each file, it checks which black holes in *bh_cat.p* has gas particles inside. If it found particles then it updates data for that black holes in *data.p* and then continue to the next file. Updated data will be saved after the execution as *dataUpd.p*. Estimated execution time for 5000BHs is 10hrs whereas, for 76000BHs it takes up to 6 days.
 
 To Run this code use `mpiexec -n 8 python CatalogAnalyser_MPI.py`
 
-## DataAnalyser_MPI.py
-This Code uses DataEdt.p, mass.p, and acc.p, then sorts the BHs into user-defined bins. After sorting it finds the average luminosity of each BH, the same time it stacks the maps in the bins. use *mapper_v2.py* for determining luminosity maps. It saves two data file:
+### DataEditor.py
+DataEditor finds the temperature of the gas particles using internal energy and Electron abundance.Then it removes the internal energy and Electron abundance arrays from *dataUpd.p* and adds Temperature array and save it as *dataEdit.p*. 
+
+## 3. DataAnalyser_MPI.py
+This Code uses dataEdt.p, mass.p, and acc.p, then sorts the BHs into user-defined bins. After sorting it finds the average luminosity of each BH, the same time it stacks the maps in the bins. use *mapper_v2.py* for determining luminosity maps. It saves two data file:
 
 1.**stack.p**: Python dictionary, keys are bin nos and corresponding values are stacked map array
 
 2.**tab.p**: Python dictionary, keys are bin nos and corresponding values are arrays. Each array has average luminosity, average mass, and average accretion of that bin
-
-
-# Combiner.py
-[CatalogueMaker_MPI.py]() dumps the above-specified files from each core, separately. Running this code would combine these files into four single pickle files, as mentioned above. The dumps will be deleted after combining. 
