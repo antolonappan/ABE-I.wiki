@@ -1,9 +1,8 @@
 <img src="https://github.com/antolonappan/ABE-I/blob/master/wiki_images/bh.png" width="1000" height="250">
 
 ***
-### What is ABE-I?
-ABE-I uses Massive Black-Hole II simulation snapshots based on GADGET 3  to explore SBHs and its environment. Where GADGET is a cosmological N-body simulation code used for various Cosmological and Astrophysical simulations. Single redshift snapshot of this simulation is 1TB of size. For handling this big data and huge data when analyzing different redshift snapshot, ABE-I is written by implementing Message Passing Interface(MPI). This is not the final stage of code development, as it has been in the developing stage since the beginning, trying to reduce the time of computation. I have explained briefly about all stages of developments in the page [Developments](https://github.com/antolonappan/ABE-I/wiki/Developments). And it's still developing.
-
-### How ABE-I works?
-The page [Main](https://github.com/antolonappan/ABE-I/wiki/Main) introduces briefly three main python scripts.
-Since it is required to deal with big data, ABE-I does it in different steps. First, it scans the entire data and saves what it needs, also catalog pieces of information about saved data. Next is a very aggressive computation. Using the information ABE-I analyses the entire data deeply, but this time it looks only where it wants to look. Algorithms of these scripts can be found in the ASCII format at the beginning of codes, see scripts [here](https://github.com/antolonappan/ABE-I). [Modules](https://github.com/antolonappan/ABE-I/wiki/Modules) are the scripts for reading data and mapping BHs using B Spline Kernel. [Logs](https://github.com/antolonappan/ABE-I/wiki/Logs) are saved during these processes which give a better understanding of algorithms, I strongly recommend to read that page. Moreover, it is used to watch the processes
+### What is ABE-I? & How ABE-I works?
+ABE-I uses Massive Black-Hole II simulation snapshots based on GADGET 3  to explore SBHs and its environment. Single redshift snapshot of this simulation is 1TB of size. For handling this big data and huge data when analyzing different redshift snapshot, ABE-I is written by implementing Message Passing Interface(MPI).The page [Main](https://github.com/antolonappan/ABE-I/wiki/Main) introduces briefly three main python scripts. Since it is required to deal with big data, ABE-I does it in different steps. First, it scans the entire data and saves what it needs, also catalog pieces of information about saved data. Next is a very aggressive computation. Using the saved information ABE-I analyses the entire data deeply, but this time it looks only where it wants to look. Algorithms of these scripts can be found in the ASCII format at the beginning of codes.[Modules](https://github.com/antolonappan/ABE-I/wiki/Modules) are the scripts for reading data and mapping BHs using B Spline Kernel.
+***
+### Publication
+* will be added ...*
