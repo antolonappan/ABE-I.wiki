@@ -66,3 +66,36 @@ This Code uses dataEdt.p, mass.p, and acc.p, then sorts the BHs into user-define
 
 2.**tab.p**: Python dictionary, keys are bin nos and corresponding values are arrays. Each array has average luminosity, average mass, and average accretion of that bin
 ***
+# How to use ABE.
+Clone this GitHub repository using,
+
+`git clone https://github.com/antolonappan/ABE-I.git`
+
+Apart from the above-mentioned scripts, you will find three more scripts, initial.py, abe.ini, and abe.sh.
+
+### abe.ini
+```ini
+[inputs]
+snapshot = /home/snapshot # snapshot directory path, 'don't' put '/' at the end.
+
+[outputs]
+root_dir = Runs           # Output folder name. If it doesn't exist, initial.py creates it
+
+[misc]
+box = 25                  # Selection range of gas particles in Kpc.
+mass_cutoff = T           # 'T' For doing a mass cutoff, if 'F' ABE takes full BHs for analysis
+cutoff_value = 1e7        # If mass_cutof is True then Specify the cutoff value here
+no_of_cores = 4           # No of cores using for running ABE. Also, specify it in abe.sh
+delete_dump = T           # If True ABE won't keep any dump files of data, bh_cat, snap_cat, mass, acc, lum 
+bin = 0.2                 # Binning size in log10 scale.
+
+[live]                    # This is part is edited by initial.py and other main programs. But if you are running 
+                          # ABE without abe.sh then you need to specify the output and log directories here.
+cat_mak_out = Runs/9-4-2018/out/CatMak
+cat_anl_out = Runs/9-4-2018/out/CatAnl
+dat_anl_out = Runs/9-4-2018/out/DatAnl
+cat_mak_log = Runs/9-4-2018/log/CatMak
+cat_anl_log = Runs/9-4-2018/log/CatAnl
+dat_anl_log = Runs/9-4-2018/log/DatAnl
+last_program = DataEditor.py
+```
