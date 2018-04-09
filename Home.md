@@ -71,7 +71,7 @@ Clone this GitHub repository using,
 
 `git clone https://github.com/antolonappan/ABE-I.git`
 
-Apart from the above-mentioned scripts, you will find three more scripts, initial.py, abe.ini, and abe.sh.
+Apart from the above-mentioned scripts, you will find three more scripts, initial.py, abe.ini, and abe.sh. For making abe.sh executable use ``` chmod +x abe.sh```
 
 ### abe.ini
 ```ini
@@ -99,3 +99,10 @@ cat_anl_log = Runs/9-4-2018/log/CatAnl
 dat_anl_log = Runs/9-4-2018/log/DatAnl
 last_program = DataEditor.py
 ```
+### initial.py
+
+This script will do all initial setups for running ABE, it creates `root_dir` specified in abe.ini if it doesn't exist. Inside that folder, it further creates a folder with name as the date of running. It helps the user to identify the previous runs. If ABE is running multiple times in a day then it creates the folders with date+time as the name. It also edits abe.ini for specifying the outputs and logs directory which will be used by main scripts.
+
+### abe.sh
+This shell script automates the entire processes. All you have to do is specify No of Cores that you want to use.
+for running abe.sh use  `./abe.sh` or `bash abe.sh`
