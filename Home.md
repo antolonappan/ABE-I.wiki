@@ -112,14 +112,14 @@ This shell script automates the entire processes. All you have to do is specify 
 for running abe.sh use  `./abe.sh` or `bash abe.sh`
 
 # Logs: Status of the Process
-Here are the logs of a recent run. CatalogueMaker_MPI.py and CatalogueAnalyser_MPI.py separately log informations.
+
 CatalogueMaker_MPI.py logs the name of finished snapshot along with total no. of BHs in that file and no. of BHs selected for analysis(cut-off mass) in process.log. CatalogueMaker_MPI.py creates log files from every node.
 
 # Following are the logs of CatalougeAnalyser_MPI.py
 ### snapshot.log
 This is a shared single log file updated from every node. After finishing a snapshot analysis completely, nodes log the name of that finished snapshot here.
 
-![](https://github.com/antolonappan/Automated-Black-Hole-Explorer-from-GADGET-2/blob/master/wiki_images/0.png)
+![](https://github.com/antolonappan/ABE-I/wiki_images/0.png)
 
 
 ### process0.log(logs by the root node)
