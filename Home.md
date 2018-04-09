@@ -7,7 +7,7 @@ ABE was written for studying the co-evolution of the supermassive black holes wi
 
 ***
 # Publication
-* will be added ... *
+*will be added ...*
 
 ***
 # Snapshot
