@@ -1,1 +1,1 @@
-&copy; Department of Physics, Presidency University.
+Copyright &copy; 2017 Department of Physics, Presidency University.
