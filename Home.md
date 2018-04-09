@@ -47,7 +47,7 @@ To Run this code use `mpiexec -n 8 python CatalogMaker_MPI.py`
 The output of the CatalogMaker is dumped from every processor. If you use 8 processor for executing CatalogMaker then there will be 8 files for each of the above-listed files. So for combining it into a single file, you need to run `python Combiner.py`
 
 
-## 2. CatalogueAnalyser_MPI.py
+## 2. CatalogAnalyser_MPI.py
 See the detailed Flowchart [here](https://github.com/antolonappan/ABE-I/blob/master/Flowchart/CatalogAnalyser.pdf).
 
 CatalogAnalyser also reads snapshot files iteratively and for each file, it checks which black holes in *bh_cat.p* has gas particles inside. If it found particles then it updates data for that black holes in *data.p* and then continue to the next file. Updated data will be saved after the execution as *dataUpd.p*. Estimated execution time for 5000BHs is 10hrs whereas, for 76000BHs it takes up to 6 days.
@@ -110,5 +110,16 @@ Edit abe.ini before executing abe.sh
 ### abe.sh
 This shell script automates the entire processes. All you have to do is specify No of Cores that you want to use.
 for running abe.sh use  `./abe.sh` or `bash abe.sh`
-
+***
 # Logs: Status of the Process
+ABE logs detailed running statuses for all main scripts.
+
+***
+# Example
+Untar the Example.tar.gz to see an automated run of ABE. This was the run done using 4/1024 snapshot files. You can find all logs and data files inside. To read any data or catalog with an extension '.p' open a python terminal and use following lines.
+```python
+import _pickle as pl:
+
+with open('dataEdt.p', 'rb') as reader:
+      data = pl.open(reader)
+```
