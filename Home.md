@@ -12,11 +12,11 @@ ABE was written for studying the co-evolution of the supermassive black holes wi
 ***
 # Snapshot
 
-The snapshot is the files saved during the execution of Gadget simulation. Snapshot is the picture of the simulated universe at a particular cosmic time. A single snapshot data comprises of 1024 files each sizing 1 GB. MB II simulation contains particles like Dark Matter, Black Holes(hereafter BH), gas particles, stars and so on. In one file of this snapshot, there will be on an average 70 BHs. But if you want to find gas particles around one of this BH within a certain range say 25Kpc, you need to look it into every other 1023 files. In the sense that, snapshot individual files are not complete for a particular space of simulation. As a whole, it is.
+The snapshot is the files saved during the Gadget simulation run. Snapshot is the picture of the simulated universe at a particular cosmic time. In MB-II simulation, a single snapshot data comprises of 1024 files each sizing 1 GB. MB II simulation contains particles like Dark Matter, Black Holes(hereafter BH), gas particles, stars and so on. If you know more about the snapshot, read user guide of Gadget-2. In one file of this snapshot, there will be on an average 70 BHs. But if you want to find gas particles around one of this BH within a certain range, say 25Kpc, you need to look it into every other 1023 files. In the sense that, snapshot individual files are not complete for a particular space of simulation. As a whole, it is.
 
 ***
 # ABE- I
-Since it is required to deal with big data, ABE-I does it in different steps. First, it scans the entire data and saves what it needs, also catalog pieces of information about saved data. Next is a very aggressive computation. Using the saved information ABE-I analyses the entire data deeply, but this time it looks only where it wants to look. The three main scripts are:
+Since it is required to deal with big data, ABE-I does it in different steps. First, it scans the entire data and saves what it needs, also catalog pieces of information about saved data. Next is a high-performance computation. Using the saved information ABE-I analyses the entire data deeply, but this time it looks only where it wants to look. The three main scripts are:
 - **CatalogMaker_MPI.py**
 - **CatalogAnalyser_MPI.py**
 - **DataAnalyser_MPI.py**
@@ -29,13 +29,13 @@ Other two python scripts which are used for formatting the outputs of main scrip
 ## 1. CatalogMaker_MPI.py
 See the detailed Flowchart [here](https://github.com/antolonappan/ABE-I/blob/master/Flowchart/CatalogMaker.pdf).
 
-CatalogMaker reads the snapshot files iteratively and saves BHs and surrounded gas particles and its properties. It can also exclude BHs which has a lower mass specified by the user. It saves data in python pickle binary format. The outputs of CatalogMaker are explained below.
+CatalogMaker reads the snapshot files iteratively and saves BHs and surrounded gas particles and its properties. The user has the option to exclude the BHs whose mass is less than a certain cutoff value. It saves data in python pickle binary format. The outputs of CatalogMaker are explained below.
 
-1.**data.p**: Python dictionary, keys are BH IDs, and the corresponding values are NumPy array having the gas position, internal energy, smoothing length and density.
+1.**data.p**: Python dictionary, keys are BH IDs, and the corresponding values are NumPy array having the gas particles' internal energy, density, position-x, position-y, position-z, smoothing length and electron abundance.
 
 2.**mass.p**: Python dictionary, keys are BH IDs and the corresponding values are their mass.
 
-3.**bh_cat.p**: Python array having BH IDs and their position.
+3.**bh_cat.p**: Python array having BH IDs and their position. These arrays are in strings, for converting to float, see lines 140-143 in CatalogAnalyser.
 
 4.**snap_cat.p**: Python dictionary, keys are the filenames and corresponding values are the array of BH IDs in that files.
 
@@ -50,17 +50,19 @@ The output of the CatalogMaker is dumped from every processor. If you use 8 proc
 ## 2. CatalogAnalyser_MPI.py
 See the detailed Flowchart [here](https://github.com/antolonappan/ABE-I/blob/master/Flowchart/CatalogAnalyser.pdf).
 
-CatalogAnalyser also reads snapshot files iteratively and for each file, it checks which black holes in *bh_cat.p* has gas particles inside. If it found particles then it updates data for that black holes in *data.p* and then continue to the next file. Updated data will be saved after the execution as *dataUpd.p*. Estimated execution time for 5000BHs is 10hrs whereas, for 76000BHs it takes up to 6 days.
+CatalogAnalyser reads snapshot files iteratively and for each file, it checks which black holes in *__bh_cat.p__* has gas particles inside. If it found particles then it updates data for that black holes in *
+__data.p__* and then goes to the next file. Updated data will be saved after the execution as *__dataUpd.p__*. Estimated execution time for 5000BHs is 10hrs whereas, for 76000BHs it takes up to 6 days.
 
 To Run this code use `mpiexec -n 8 python CatalogAnalyser_MPI.py`
 
 ### DataEditor.py
-DataEditor finds the temperature of the gas particles using internal energy and Electron abundance.Then it removes the internal energy and Electron abundance arrays from *dataUpd.p* and adds Temperature array and save it as *dataEdit.p*. 
+DataEditor finds the temperature of the gas particles using internal energy and Electron abundance.Then it removes the internal energy and Electron abundance arrays from *dataUpd.p* and adds Temperature array and save it as *__dataEdit.p__*. 
+1.**dataEdt.p**: Python dictionary, keys are BH IDs, and the corresponding values are NumPy array having the gas particles' temperature, density, position-x, position-y, position-z and smoothing length.
 
 ## 3. DataAnalyser_MPI.py
 See the detailed Flowchart [here](https://github.com/antolonappan/ABE-I/blob/master/Flowchart/DataAnalyser.pdf).
 
-This Code uses dataEdt.p, mass.p, and acc.p, then sorts the BHs into user-defined bins. After sorting it finds the average luminosity of each BH, the same time it stacks the maps in the bins. use *mapper_v2.py* for determining luminosity maps. It saves two data file:
+This Code uses *__dataEdt.p__*, *__mass.p__*, and *__acc.p__*, then sorts the BHs into user-defined bins. After sorting, it finds the average luminosity of each BH, the same time it stacks the maps in the bins. It saves few data files:
 
 1.**stack.p**: Python dictionary, keys are bin nos and corresponding values are stacked map array
 
