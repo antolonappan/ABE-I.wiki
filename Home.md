@@ -71,9 +71,11 @@ Clone this GitHub repository using,
 
 `git clone https://github.com/antolonappan/ABE-I.git`
 
-Apart from the above-mentioned scripts, you will find three more scripts, initial.py, abe.ini, and abe.sh. For making abe.sh executable use ``` chmod +x abe.sh```
-## Manual mode
-For running ABE in manual, one needs to edit abe.ini and run `initial.py`, after that run scripts in the order specified in section ABE-I.
+Apart from the above-mentioned scripts, you will find one more python script, initial.py and a configuration file, abe.ini.
+
+### initial.py
+
+This script will do all initial setups for running ABE. Inside the root folder specified in the configuration file, it creates the folder with name as the date of running. It helps the user to identify the previous runs. If ABE is running multiple times in a day then it creates the folders with date+time as the name. It also edits abe.ini for specifying the outputs and logs directory which will be used by main scripts.
 
 ### abe.ini
 ```ini
@@ -103,17 +105,22 @@ pro_cm = 4                                # If no_of_cores is not a total diviso
                                           # initial.py finds the total divisor and assign it here.
                                           # So CatalogMaker uses only this much cores. If no_of_cores is a
                                           # total divisor then pro_cm = no_of_cores
-last_program = DataEditor.py              # After executing 
+last_program = DataEditor.py              # After Executing every program ABE saves the name of the program
+                                          # here. This helps the user to run scripts in the correct sequence
 ```
-### initial.py
+After configuring abe.ini you can run ABE in two modes:
 
-This script will do all initial setups for running ABE, it creates `root_dir` specified in abe.ini if it doesn't exist. Inside that folder, it further creates a folder with name as the date of running. It helps the user to identify the previous runs. If ABE is running multiple times in a day then it creates the folders with date+time as the name. It also edits abe.ini for specifying the outputs and logs directory which will be used by main scripts.
-
-## Automated mode
-Edit abe.ini before executing abe.sh
+## Automated mode(recommended)
 ### abe.sh
-This shell script automates the entire processes. All you have to do is specify No of Cores that you want to use.
-for running abe.sh use  `./abe.sh` or `bash abe.sh`
+This shell script automates the entire processes. It creates a folder 'RunStatus' where it saves outputs and standard errors of the scripts. So the user can see the errors occurs while running the scripts. Corresponding to every script it creates a text file with scripts name. Finally, it tells you how much time it took to complete the analysis. For running abe.sh use  
+```bash
+chmod +x abe.sh # first time only
+./abe.sh
+```
+
+## Manual mode
+For running ABE in manual, one needs to edit abe.ini and run `initial.py`, after that run scripts in the order specified in section ABE-I.
+
 ***
 # Logs: Status of the Process
 ABE logs detailed running statuses for all main scripts.
