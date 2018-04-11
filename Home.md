@@ -93,13 +93,17 @@ bin = 0.2                 # Binning size in log10 scale.
 
 [live]                    # This is part is edited by initial.py and other main programs. But if you are running 
                           # ABE without abe.sh then you need to specify the output and log directories here.
-cat_mak_out = Runs/9-4-2018/out/CatMak
-cat_anl_out = Runs/9-4-2018/out/CatAnl
-dat_anl_out = Runs/9-4-2018/out/DatAnl
-cat_mak_log = Runs/9-4-2018/log/CatMak
-cat_anl_log = Runs/9-4-2018/log/CatAnl
-dat_anl_log = Runs/9-4-2018/log/DatAnl
-last_program = DataEditor.py
+cat_mak_out = Runs/9-4-2018/out/CatMak    # Output directory of CatalogMaker
+cat_anl_out = Runs/9-4-2018/out/CatAnl    # Output directory of CatalogAnalyser
+dat_anl_out = Runs/9-4-2018/out/DatAnl    # Output directory of DataAnalyser
+cat_mak_log = Runs/9-4-2018/log/CatMak    # Log directory of CatalogMaker
+cat_anl_log = Runs/9-4-2018/log/CatAnl    # Log directory of CatalogAnalyser
+dat_anl_log = Runs/9-4-2018/log/DatAnl    # Log directory of DataAnalyser
+pro_cm = 4                                # If no_of_cores is not a total divisor of No of snapshot files
+                                          # initial.py finds the total divisor and assign it here.
+                                          # So CatalogMaker uses only this much cores. If no_of_cores is a
+                                          # total divisor then pro_cm = no_of_cores
+last_program = DataEditor.py              # After executing 
 ```
 ### initial.py
 
