@@ -50,7 +50,7 @@ The output of the CatalogMaker is dumped from every processor. That means, If yo
 ## 2. CatalogAnalyser_MPI.py
 See the detailed Flowchart [here](https://github.com/antolonappan/ABE-I/blob/master/Flowchart/CatalogAnalyser.pdf).
 
-CatalogAnalyser reads snapshot files iteratively and for each file, it checks which BHs in *__bh_cat.p__* has gas particles inside. If it found particles then it updates data for that BHs in *__data.p__* and then goes to the next file. Updated data will be saved after the execution as *__dataUpd.p__*. Estimated execution time for 5000BHs is 10hrs whereas, for 76000BHs it takes up to 6 days.
+CatalogAnalyser reads snapshot files iteratively and for each file, it checks which BHs in *__bh_cat.p__* has gas particles inside. If it found particles then it updates data for that BHs in *__data.p__* and then goes to the next file. Updated data will be saved after the execution as *__dataUpd.p__*. 
 
 To Run this code use `mpiexec -n 8 python CatalogAnalyser_MPI.py`
 
@@ -121,7 +121,7 @@ After configuring abe.ini you can run ABE in two modes:
 
 ## Automated mode(recommended)
 ### abe.sh
-This shell script automates the entire processes. It creates a folder 'RunStatus' where it saves outputs and standard errors of the scripts. So the user can see the errors occurs while running the scripts. Finally, it tells you how much time it took to complete the analysis. For running abe.sh use  
+This shell script automates the entire processes. It creates a folder 'RunStatus' where it saves outputs and standard errors of the python scripts. So the user can see the errors occurred while running the scripts. Finally, it tells you how much time it took to complete the analysis. For running abe.sh use  
 ```bash
 chmod +x abe.sh # first time only, for making it executable
 ./abe.sh
@@ -133,6 +133,18 @@ For running ABE in manual mode, one needs to edit abe.ini and run `initial.py`. 
 ***
 # Logs: Status of the Process
 ABE logs detailed running statuses for all main scripts.
+
+**CatalogMaker** 
+
+After reading and saving required information from snapshot files, it logs the filename of the finished file. All cores log separately in log files starting with 'snap'.
+
+**CatalogAnalyser**
+
+This script has two log files. 'snapshot'log information about finished snapshot files, logs starting with the name 'process' logs the status of every core.
+
+**DataAnalyser**
+
+Log files of DataAnalyser are 'process', 'MassPopulation' and 'Luminosity'. 'Process' is logged by the parent core when it initiates different processes. In 'MassPopulation' logs details of binning, no of bins, ranges of bins which excluded in the analysis and so on. 'Luminosity' is logged by every core, it contains the status of execution.
 
 ***
 # Example
