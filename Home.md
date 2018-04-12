@@ -121,7 +121,7 @@ After configuring abe.ini you can run ABE in two modes:
 
 ## Automated mode(recommended)
 ### abe.sh
-This shell script automates the entire processes. It creates a folder 'RunStatus' where it saves outputs and standard errors of the scripts. So the user can see the errors occurs while running the scripts. Corresponding to every script it creates a text file with scripts name. Finally, it tells you how much time it took to complete the analysis. For running abe.sh use  
+This shell script automates the entire processes. It creates a folder 'RunStatus' where it saves outputs and standard errors of the scripts. So the user can see the errors occurs while running the scripts. Finally, it tells you how much time it took to complete the analysis. For running abe.sh use  
 ```bash
 chmod +x abe.sh # first time only
 ./abe.sh
