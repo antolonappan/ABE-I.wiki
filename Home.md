@@ -150,7 +150,7 @@ Log files of DataAnalyser are 'process', 'MassPopulation' and 'Luminosity'. 'Pro
 # Example
 Untar the Example.tar.gz to see an automated run of ABE. For this run, ABE used only 4/1024 snapshot files. You can find all logs and data files inside. To read any data or catalog with an extension '.p' open a python terminal and use following lines.
 ```python
-import _pickle as pl:
+import _pickle as pl
 
 with open('dataEdt.p', 'rb') as reader:
       data = pl.open(reader)
