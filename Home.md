@@ -50,23 +50,30 @@ The output of the CatalogMaker is dumped from every processor. If you use 8 proc
 ## 2. CatalogAnalyser_MPI.py
 See the detailed Flowchart [here](https://github.com/antolonappan/ABE-I/blob/master/Flowchart/CatalogAnalyser.pdf).
 
-CatalogAnalyser reads snapshot files iteratively and for each file, it checks which black holes in *__bh_cat.p__* has gas particles inside. If it found particles then it updates data for that black holes in *
-__data.p__* and then goes to the next file. Updated data will be saved after the execution as *__dataUpd.p__*. Estimated execution time for 5000BHs is 10hrs whereas, for 76000BHs it takes up to 6 days.
+CatalogAnalyser reads snapshot files iteratively and for each file, it checks which BHs in *__bh_cat.p__* has gas particles inside. If it found particles then it updates data for that BHs in *__data.p__* and then goes to the next file. Updated data will be saved after the execution as *__dataUpd.p__*. Estimated execution time for 5000BHs is 10hrs whereas, for 76000BHs it takes up to 6 days.
 
 To Run this code use `mpiexec -n 8 python CatalogAnalyser_MPI.py`
 
 ### DataEditor.py
-DataEditor finds the temperature of the gas particles using internal energy and Electron abundance.Then it removes the internal energy and Electron abundance arrays from *dataUpd.p* and adds Temperature array and save it as *__dataEdit.p__*. 
-1.**dataEdt.p**: Python dictionary, keys are BH IDs, and the corresponding values are NumPy array having the gas particles' temperature, density, position-x, position-y, position-z and smoothing length.
+DataEditor finds the temperature of the gas particles using internal energy and Electron abundance.It removes the internal energy and Electron abundance arrays from *__dataUpd.p__*, then it adds Temperature array and save it as *__dataEdit.p__*. 
+
+**dataEdt.p**: Python dictionary, keys are BH IDs, and the corresponding values are NumPy array having the gas particles' temperature, density, position-x, position-y, position-z and smoothing length.
 
 ## 3. DataAnalyser_MPI.py
 See the detailed Flowchart [here](https://github.com/antolonappan/ABE-I/blob/master/Flowchart/DataAnalyser.pdf).
 
-This Code uses *__dataEdt.p__*, *__mass.p__*, and *__acc.p__*, then sorts the BHs into user-defined bins. After sorting, it finds the average luminosity of each BH, the same time it stacks the maps in the bins. It saves few data files:
+This Code uses *__dataEdt.p__*, *__mass.p__*, and *__acc.p__*. BHs are binned according to there masses with a user-defined bin size. After binning, it finds the average flux of each BH, average flux of BHs in a bin, and the stacked maps of BHs in the bins. It saves few data files:
 
-1.**stack.p**: Python dictionary, keys are bin nos and corresponding values are stacked map array
+1.**stack.p**: Python dictionary, keys are bin nos and corresponding values are stacked map array(100, 100)
 
-2.**tab.p**: Python dictionary, keys are bin nos and corresponding values are arrays. Each array has average luminosity, average mass, and average accretion of that bin
+2.**tab.p**: Python dictionary, keys are bin Nos. and corresponding values are arrays. Each array has average flux, average mass, and average accretion of that bin
+
+3.**bin.p**: Python dictionary, keys are bin Nos. and corresponding values are the list of BHs in the bins.
+
+4.**lum.p**: Python dictionary, Keys are BH ids, and corresponding values are the average flux of BHs
+
+After the execution of DataAnalyser, you need to run Combiner again to combine the lum.p dumps. For combining the use `python Combiner lum`. Argument lum is mandatory.
+
 ***
 # How to use ABE.
 Clone this GitHub repository using,
@@ -121,7 +128,7 @@ chmod +x abe.sh # first time only
 ```
 
 ## Manual mode
-For running ABE in manual, one needs to edit abe.ini and run `initial.py`, after that run scripts in the order specified in section ABE-I.
+For running ABE in manual mode, one needs to edit abe.ini and run `initial.py`. After that run the scripts in the order specified in section ABE-I.
 
 ***
 # Logs: Status of the Process
@@ -129,7 +136,7 @@ ABE logs detailed running statuses for all main scripts.
 
 ***
 # Example
-Untar the Example.tar.gz to see an automated run of ABE. This was the run done using 4/1024 snapshot files. You can find all logs and data files inside. To read any data or catalog with an extension '.p' open a python terminal and use following lines.
+Untar the Example.tar.gz to see an automated run of ABE. For this run, ABE used only 4/1024 snapshot files. You can find all logs and data files inside. To read any data or catalog with an extension '.p' open a python terminal and use following lines.
 ```python
 import _pickle as pl:
 
