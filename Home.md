@@ -3,7 +3,7 @@
 ***
 # Introduction
 
-ABE was written for studying the co-evolution of the supermassive black holes with its host galaxies particularly looking at the effect of feedback from AGN. It uses Massive Black-Hole II simulation snapshots based on GADGET 3  to explore SBHs and its environment. Single redshift snapshot of this simulation is 1TB of size. The python scripts implemented with Message Passing Interface helps to handle the big data of MB II simulation snapshots.
+ABE was written for studying the co-evolution of the supermassive black holes with its host galaxies, particularly looking at the effect of feedback from AGN. It uses Massive Black-Hole II simulation snapshots based on GADGET 3  to explore SBHs and its environment. Single redshift snapshot of this simulation is of size 1 TB. The python scripts implemented with Message Passing Interface help to handle the big data of MB II simulation snapshots.
 
 ***
 # Publication
@@ -11,12 +11,11 @@ ABE was written for studying the co-evolution of the supermassive black holes wi
 
 ***
 # Snapshot
-
-The snapshot is the files saved during the Gadget simulation. Snapshot is the picture of the simulated universe at a particular cosmic time. In MB-II simulation, a single snapshot data comprises of 1024 files each sizing 1 GB. MB II simulation contains particles like Dark Matter, Black Holes(hereafter BH), gas particles, stars and so on. If you want to know more about the snapshot, read user guide of Gadget-2. Each file of this snapshot contains on an average 70 BHs. But if you want to find gas particles around one of this BH within a certain range, say 25Kpc, you need to look into every other 1023 files. In the sense that, snapshot individual files are not complete for a particular space of simulation. As a whole, it is.
+Snapshot is the set of files saved during the Gadget simulation. It is the picture of the simulated universe at a particular cosmic time. In MB-II simulation, a single snapshot data comprises of 1024 files each sizing 1 GB. MB II simulation contains particles like Dark Matter, Black Holes(hereafter BH), gas particles, stars and so on. If you want to know more about the snapshot, read user guide of Gadget-2. Each file of this snapshot contains on an average 70 BHs. But if you want to find gas particles around one of this BH within a certain range, say 25Kpc, you need to look into every other 1023 files. In that sense, the snapshot individual files are not complete for a particular space of simulation. As a whole, it is.
 
 ***
 # ABE- I
-To deal with big data, ABE-I does it in different steps. First, it scans the entire data and saves what it needs, also catalog pieces of information about saved data. Next is a high-performance computation. Using the saved information ABE-I analyses the entire data deeply, but this time it looks only where it wants to look. The three main scripts are:
+ABE-I deals with big data following a step by step procedure. First, it scans the entire data and saves what it needs, also catalog pieces of information about saved data. Next is a high-performance computation. Using the saved information ABE-I analyses the entire data deeply, but this time it looks only where it wants to look. The three main scripts are:
 - **CatalogMaker_MPI.py**
 - **CatalogAnalyser_MPI.py**
 - **DataAnalyser_MPI.py**
@@ -31,15 +30,15 @@ See the detailed Flowchart [here](https://github.com/antolonappan/ABE-I/blob/mas
 
 CatalogMaker reads the snapshot files iteratively and saves BHs and surrounded gas particles and its properties. The user has the option to exclude the BHs whose mass is less than a certain cutoff value. It saves data in python pickle binary format. The outputs of CatalogMaker are explained below.
 
-1.**data.p**: Python dictionary, keys are BH IDs, and the corresponding values are NumPy array having the gas particles' internal energy, density, position-x, position-y, position-z, smoothing length and electron abundance.
+1.**data.p**: Python dictionary, keys are BH IDs, and the corresponding values are NumPy arrays having the gas particles' internal energy, density, position-x, position-y, position-z, smoothing length and electron abundance.
 
-2.**mass.p**: Python dictionary, keys are BH IDs and the corresponding values are their mass.
+2.**mass.p**: Python dictionary, keys are BH IDs and the corresponding values are the BH masses.
 
-3.**bh_cat.p**: Python array having BH IDs and their position. These arrays are in strings, for converting to float, see lines 140-143 in CatalogAnalyser.
+3.**bh_cat.p**: Python array having BH IDs and their position. The data type of this array is the string, for converting to float see lines 140-143 in CatalogAnalyser_MPI.py
 
-4.**snap_cat.p**: Python dictionary, keys are the filenames and corresponding values are the array of BH IDs in that files.
+4.**snap_cat.p**: Python dictionary, keys are the filenames and corresponding values are the arrays of BH IDs in that files.
 
-5.**acc.p**: Python dictionary, keys are BH IDs and the corresponding values are their accretion rate.
+5.**acc.p**: Python dictionary, keys are BH IDs and the corresponding values are their accretion rates.
 
 To Run this code use `mpiexec -n 8 python CatalogMaker_MPI.py`
 
@@ -50,21 +49,21 @@ The output of the CatalogMaker is dumped from every processor. That means, If yo
 ## 2. CatalogAnalyser_MPI.py
 See the detailed Flowchart [here](https://github.com/antolonappan/ABE-I/blob/master/Flowchart/CatalogAnalyser.pdf).
 
-CatalogAnalyser reads snapshot files iteratively and for each file, it checks which BHs in *__bh_cat.p__* has gas particles inside. If it found particles then it updates data for that BHs in *__data.p__* and then goes to the next file. Updated data will be saved after the execution as *__dataUpd.p__*. 
+CatalogAnalyser reads snapshot files iteratively and for each file, it checks which of the BHs in *__bh_cat.p__* has gas particles inside. If it finds gas particles then it updates data for that BHs in *__data.p__* and then goes to the next file. Updated data will be saved after the execution as *__dataUpd.p__*. 
 
 To Run this code use `mpiexec -n 8 python CatalogAnalyser_MPI.py`
 
 ### DataEditor.py
 DataEditor finds the temperature of the gas particles using internal energy and Electron abundance.It removes the internal energy and Electron abundance arrays from *__dataUpd.p__*, then it adds Temperature array and save it as *__dataEdit.p__*. 
 
-**dataEdt.p**: Python dictionary, keys are BH IDs, and the corresponding values are NumPy array having the gas particles' temperature, density, position-x, position-y, position-z and smoothing length.
+**dataEdt.p**: Python dictionary, keys are BH IDs, and the corresponding values are NumPy arrays having the gas particles' temperature, density, position-x, position-y, position-z and smoothing length.
 
 ## 3. DataAnalyser_MPI.py
 See the detailed Flowchart [here](https://github.com/antolonappan/ABE-I/blob/master/Flowchart/DataAnalyser.pdf).
 
-This Code uses *__dataEdt.p__*, *__mass.p__*, and *__acc.p__*. BHs are binned according to there masses with a user-defined bin size. After binning, it finds the average flux of each BH, average flux of BHs in a bin, and the stacked maps of BHs in the bins. It saves few data files:
+This Code uses *__dataEdt.p__*, *__mass.p__*, and *__acc.p__*. BHs are binned according to their masses with a user-defined bin size. After binning, it finds the average flux of each BH, average flux of BHs in a bin, and the stacked maps of BHs in the bins. It saves few data files:
 
-1.**stack.p**: Python dictionary, keys are bin nos and corresponding values are stacked map array(100, 100)
+1.**stack.p**: Python dictionary, keys are bin nos and corresponding values are stacked map arrays (100, 100)
 
 2.**tab.p**: Python dictionary, keys are bin Nos. and corresponding values are arrays. Each array has average flux, average mass, and average accretion of that bin
 
@@ -140,11 +139,11 @@ After reading and saving required information from snapshot files, it logs the f
 
 **CatalogAnalyser**
 
-This script has two log files. 'snapshot'log information about finished snapshot files, logs starting with the name 'process' logs the status of every core.
+This script has two log files: 'snapshot log information about finished snapshot files, logs starting with the name 'process' logs the status of every core
 
 **DataAnalyser**
 
-Log files of DataAnalyser are 'process', 'MassPopulation' and 'Luminosity'. 'Process' is logged by the parent core when it initiates different processes. In 'MassPopulation' logs details of binning, no of bins, ranges of bins which excluded in the analysis and so on. 'Luminosity' is logged by every core, it contains the status of execution.
+Log files of DataAnalyser are 'process', 'MassPopulation' and 'Luminosity'. 'Process' is logged by the parent core when it initiates different processes.  'MassPopulation' logs details of binning, no of bins, ranges of bins which excluded in the analysis and so on. 'Luminosity' is logged by every core, it contains the status of execution.
 
 ***
 # Example
