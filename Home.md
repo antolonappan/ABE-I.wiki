@@ -12,7 +12,7 @@ ABE was written for studying the co-evolution of the supermassive black holes wi
 ***
 # Snapshot
 
-The snapshot is the files saved during the Gadget simulation run. Snapshot is the picture of the simulated universe at a particular cosmic time. In MB-II simulation, a single snapshot data comprises of 1024 files each sizing 1 GB. MB II simulation contains particles like Dark Matter, Black Holes(hereafter BH), gas particles, stars and so on. If you want to know more about the snapshot, read user guide of Gadget-2. In one file of this snapshot, there will be on an average 70 BHs. But if you want to find gas particles around one of this BH within a certain range, say 25Kpc, you need to look it into every other 1023 files. In the sense that, snapshot individual files are not complete for a particular space of simulation. As a whole, it is.
+The snapshot is the files saved during the Gadget simulation run. Snapshot is the picture of the simulated universe at a particular cosmic time. In MB-II simulation, a single snapshot data comprises of 1024 files each sizing 1 GB. MB II simulation contains particles like Dark Matter, Black Holes(hereafter BH), gas particles, stars and so on. If you want to know more about the snapshot, read user guide of Gadget-2. Each file of this snapshot contains on an average 70 BHs. But if you want to find gas particles around one of this BH within a certain range, say 25Kpc, you need to look it into every other 1023 files. In the sense that, snapshot individual files are not complete for a particular space of simulation. As a whole, it is.
 
 ***
 # ABE- I
