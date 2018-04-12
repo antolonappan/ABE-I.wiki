@@ -12,11 +12,11 @@ ABE was written for studying the co-evolution of the supermassive black holes wi
 ***
 # Snapshot
 
-The snapshot is the files saved during the Gadget simulation run. Snapshot is the picture of the simulated universe at a particular cosmic time. In MB-II simulation, a single snapshot data comprises of 1024 files each sizing 1 GB. MB II simulation contains particles like Dark Matter, Black Holes(hereafter BH), gas particles, stars and so on. If you want to know more about the snapshot, read user guide of Gadget-2. Each file of this snapshot contains on an average 70 BHs. But if you want to find gas particles around one of this BH within a certain range, say 25Kpc, you need to look it into every other 1023 files. In the sense that, snapshot individual files are not complete for a particular space of simulation. As a whole, it is.
+The snapshot is the files saved during the Gadget simulation. Snapshot is the picture of the simulated universe at a particular cosmic time. In MB-II simulation, a single snapshot data comprises of 1024 files each sizing 1 GB. MB II simulation contains particles like Dark Matter, Black Holes(hereafter BH), gas particles, stars and so on. If you want to know more about the snapshot, read user guide of Gadget-2. Each file of this snapshot contains on an average 70 BHs. But if you want to find gas particles around one of this BH within a certain range, say 25Kpc, you need to look into every other 1023 files. In the sense that, snapshot individual files are not complete for a particular space of simulation. As a whole, it is.
 
 ***
 # ABE- I
-Since it is required to deal with big data, ABE-I does it in different steps. First, it scans the entire data and saves what it needs, also catalog pieces of information about saved data. Next is a high-performance computation. Using the saved information ABE-I analyses the entire data deeply, but this time it looks only where it wants to look. The three main scripts are:
+To deal with big data, ABE-I does it in different steps. First, it scans the entire data and saves what it needs, also catalog pieces of information about saved data. Next is a high-performance computation. Using the saved information ABE-I analyses the entire data deeply, but this time it looks only where it wants to look. The three main scripts are:
 - **CatalogMaker_MPI.py**
 - **CatalogAnalyser_MPI.py**
 - **DataAnalyser_MPI.py**
@@ -44,7 +44,7 @@ CatalogMaker reads the snapshot files iteratively and saves BHs and surrounded g
 To Run this code use `mpiexec -n 8 python CatalogMaker_MPI.py`
 
 ### Combiner.py
-The output of the CatalogMaker is dumped from every processor. If you use 8 processor for executing CatalogMaker then there will be 8 files for each of the above-listed files. So for combining it into a single file, you need to run `python Combiner.py`
+The output of the CatalogMaker is dumped from every processor. That means, If you use 8 processor for executing CatalogMaker then there will be 8 files for each of the above-listed files. So for combining it into a single file, you need to run `python Combiner.py`
 
 
 ## 2. CatalogAnalyser_MPI.py
@@ -96,9 +96,9 @@ root_dir = Runs           # Output folder name. If it doesn't exist, initial.py 
 
 [misc]
 box = 25                  # Selection range of gas particles in Kpc.
-mass_cutoff = T           # 'T' For doing a mass cutoff, if 'F' ABE takes full BHs for analysis
-cutoff_value = 1e7        # If mass_cutof is True then Specify the cutoff value here
-no_of_cores = 4           # No of cores using for running ABE. Also, specify it in abe.sh
+mass_cutoff = T           # 'T' For taking a mass cutoff, if 'F' ABE takes full BHs for analysis
+cutoff_value = 1e7        # If mass_cutoff is True then Specify the cutoff value here
+no_of_cores = 4           # No of cores using for running ABE.
 delete_dump = T           # If True ABE won't keep any dump files of data, bh_cat, snap_cat, mass, acc, lum 
 bin = 0.2                 # Binning size in log10 scale.
 
@@ -123,7 +123,7 @@ After configuring abe.ini you can run ABE in two modes:
 ### abe.sh
 This shell script automates the entire processes. It creates a folder 'RunStatus' where it saves outputs and standard errors of the scripts. So the user can see the errors occurs while running the scripts. Finally, it tells you how much time it took to complete the analysis. For running abe.sh use  
 ```bash
-chmod +x abe.sh # first time only
+chmod +x abe.sh # first time only, for making it executable
 ./abe.sh
 ```
 
