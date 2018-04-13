@@ -3,7 +3,7 @@
 ***
 # Introduction
 
-ABE was written for studying the co-evolution of the supermassive black holes with its host galaxies, particularly looking at the effect of feedback from AGN. It uses Massive Black-Hole II simulation snapshots based on GADGET 3  to explore SBHs and its environment. Single redshift snapshot of this simulation is of size 1 TB. The python scripts implemented with Message Passing Interface help to handle the big data of MB II simulation snapshots.
+ABE is written for studying the co-evolution of the supermassive black holes with its host galaxies, particularly looking at the effect of feedback from AGN. It uses Massive Black-Hole II simulation snapshots based on GADGET 3  to explore SBHs and its environment. Single redshift snapshot of this simulation is of size 1 TB. The python scripts implemented with Message Passing Interface help to handle the big data of MB II simulation snapshots.
 
 ***
 # Publication
@@ -34,7 +34,7 @@ CatalogMaker reads the snapshot files iteratively and saves BHs and surrounded g
 
 2.**mass.p**: Python dictionary, keys are BH IDs and the corresponding values are the BH masses.
 
-3.**bh_cat.p**: Python array having BH IDs and their position. The data type of this array is the string, for converting to float see lines 140-143 in CatalogAnalyser_MPI.py
+3.**bh_cat.p**: Python array having BH IDs and their position. The data type of this array is the string (to convert the data type to float see lines 140-143 in CatalogAnalyser_MPI.py).
 
 4.**snap_cat.p**: Python dictionary, keys are the filenames and corresponding values are the arrays of BH IDs in that files.
 
@@ -63,15 +63,15 @@ See the detailed Flowchart [here](https://github.com/antolonappan/ABE-I/blob/mas
 
 This Code uses *__dataEdt.p__*, *__mass.p__*, and *__acc.p__*. BHs are binned according to their masses with a user-defined bin size. After binning, it finds the average flux of each BH, average flux of BHs in a bin, and the stacked maps of BHs in the bins. It saves few data files:
 
-1.**stack.p**: Python dictionary, keys are bin nos and corresponding values are stacked map arrays (100, 100)
+1.**stack.p**: Python dictionary, keys are bin Nos. and corresponding values are stacked map arrays (100, 100)
 
 2.**tab.p**: Python dictionary, keys are bin Nos. and corresponding values are arrays. Each array has average flux, average mass, and average accretion of that bin
 
 3.**bin.p**: Python dictionary, keys are bin Nos. and corresponding values are the list of BHs in the bins.
 
-4.**lum.p**: Python dictionary, Keys are BH ids, and corresponding values are the average flux of BHs
+4.**lum.p**: Python dictionary, Keys are BH IDs, and corresponding values are the average flux of BHs
 
-After the execution of DataAnalyser, you need to run Combiner again to combine the lum.p dumps. For combining the use `python Combiner lum`. Argument lum is mandatory.
+After the execution of DataAnalyser, you need to run Combiner again to combine the lum.p dumps. Combine them using `python Combiner lum`. Argument 'lum' is mandatory.
 
 ***
 # How to use ABE.
@@ -83,7 +83,7 @@ Apart from the above-mentioned scripts, you will find one more python script, in
 
 ### initial.py
 
-This script will do all initial setups for running ABE. Inside the root folder specified in the configuration file, it creates the folder with name as the date of running. It helps the user to identify the previous runs. If ABE is running multiple times in a day then it creates the folders with date+time as the name. It also edits abe.ini for specifying the outputs and logs directory which will be used by main scripts.
+This script will do all initial setups for running ABE. Inside the root folder specified in the configuration file, it creates the folder with name as the date of running. It helps the user to identify the previous runs. If ABE is running multiple times in a day then it creates the folders with date+time as the name. It also edits abe.ini for specifying the output and log directories.
 
 ### abe.ini
 ```ini
@@ -97,7 +97,7 @@ root_dir = Runs           # Output folder name. If it doesn't exist, initial.py 
 box = 25                  # Selection range of gas particles in Kpc.
 mass_cutoff = T           # 'T' For taking a mass cutoff, if 'F' ABE takes full BHs for analysis
 cutoff_value = 1e7        # If mass_cutoff is True then Specify the cutoff value here
-no_of_cores = 4           # No of cores using for running ABE.
+no_of_cores = 4           # No. of cores using for running ABE.
 delete_dump = T           # If True ABE won't keep any dump files of data, bh_cat, snap_cat, mass, acc, lum 
 bin = 0.2                 # Binning size in log10 scale.
 
@@ -109,7 +109,7 @@ dat_anl_out = Runs/9-4-2018/out/DatAnl    # Output directory of DataAnalyser
 cat_mak_log = Runs/9-4-2018/log/CatMak    # Log directory of CatalogMaker
 cat_anl_log = Runs/9-4-2018/log/CatAnl    # Log directory of CatalogAnalyser
 dat_anl_log = Runs/9-4-2018/log/DatAnl    # Log directory of DataAnalyser
-pro_cm = 4                                # If no_of_cores is not a total divisor of No of snapshot files
+pro_cm = 4                                # If no_of_cores is not a total divisor of No. of snapshot files
                                           # initial.py finds the total divisor and assign it here.
                                           # So CatalogMaker uses only this much cores. If no_of_cores is a
                                           # total divisor then pro_cm = no_of_cores
@@ -143,7 +143,7 @@ This script has two log files: 'snapshot log information about finished snapshot
 
 **DataAnalyser**
 
-Log files of DataAnalyser are 'process', 'MassPopulation' and 'Luminosity'. 'Process' is logged by the parent core when it initiates different processes.  'MassPopulation' logs details of binning, no of bins, ranges of bins which excluded in the analysis and so on. 'Luminosity' is logged by every core, it contains the status of execution.
+Log files of DataAnalyser are 'process', 'MassPopulation' and 'Luminosity'. 'Process' is logged by the parent core when it initiates different processes.  'MassPopulation' logs details of binning, no. of bins, ranges of bins which excluded in the analysis and so on. 'Luminosity' is logged by every core, it contains the status of execution.
 
 ***
 # Example
