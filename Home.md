@@ -96,7 +96,8 @@ root_dir = Runs           # Output folder name. If it doesn't exist, initial.py 
 [misc]
 box = 25                  # Selection range of gas particles in Kpc.
 mass_cutoff = T           # 'T' For taking a mass cutoff, if 'F' ABE takes full BHs for analysis
-cutoff_value = 1e7        # If mass_cutoff is True then Specify the cutoff value here
+lower_cutoff_value = 1e7  # If mass_cutoff is True then Specify the cutoff values here
+upper_cutoff_value = 1e10 
 no_of_cores = 4           # No. of cores using for running ABE.
 delete_dump = T           # If True ABE won't keep any dump files of data, bh_cat, snap_cat, mass, acc, lum 
 bin = 0.2                 # Binning size in log10 scale.
