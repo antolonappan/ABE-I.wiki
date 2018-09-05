@@ -94,6 +94,9 @@ snapshot = /home/snapshot # snapshot directory path, 'don't' put '/' at the end.
 root_dir = Runs           # Output folder name. If it doesn't exist, initial.py creates it
 
 [misc]
+mode_run = 'automated'    # Mode of running, 'automated' or 'individual'.
+agn_matrix_x = 100        # X and
+agn_matrix_y = 100        # Y axis no. of pixels resolution
 box = 25                  # Selection range of gas particles in Kpc.
 mass_cutoff = T           # 'T' For taking a mass cutoff, if 'F' ABE takes full BHs for analysis
 lower_cutoff_value = 1e7  # If mass_cutoff is True then Specify the cutoff values here
