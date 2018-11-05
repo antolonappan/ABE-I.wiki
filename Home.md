@@ -15,7 +15,7 @@ Snapshot is the set of files saved during the Gadget simulation. It is the pictu
 
 ***
 # ABE- I
-ABE-I deals with big data following a step by step procedure. First, it scans the entire data and saves what it needs, also catalog pieces of information about saved data. Next is a high-performance computation. Using the saved information ABE-I analyses the entire data deeply, but this time it looks only where it wants to look. The three main scripts are:
+ABE-I deals with big data in three different sequential procedures. First, it scans the entire data and saves what it needs, also catalogue pieces of information about saved data. Next is a high-performance computation. Using the saved information ABE-I analyses the entire data deeply, but this time it looks only where it wants to look. The three main scripts are:
 - **CatalogMaker_MPI.py**
 - **CatalogAnalyser_MPI.py**
 - **DataAnalyser_MPI.py**
