@@ -7,7 +7,7 @@ ABE is written for studying the co-evolution of the supermassive black holes wit
 
 ***
 # Publication
-*will be added ...*
+### Cosmological Simulation of Galaxy Groups and Clusters-I: Global Effect of Feedback from Active Galactic Nuclei  [arXiv:1911.07824](https://arxiv.org/abs/1911.07824)
 
 ***
 # Snapshot
